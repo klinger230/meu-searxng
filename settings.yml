@@ -1,5 +1,11 @@
 use_default_settings: true
 
+general:
+  instance_name: "Bing Search"
+  # Sem contact_url, wikipedia/wikidata/openstreetmap/ahmia se recusam a
+  # registrar (erros do log de 22/12/2026).
+  contact_url: "https://klingersa.com.br"
+
 server:
   secret_key: "troque-por-um-texto-aleatorio-bem-grande-e-unico"
   limiter: false
@@ -9,3 +15,26 @@ search:
   formats:
     - html
     - json
+
+engines:
+  # Google acionou CAPTCHA no IP da hospedagem em 22/12/2026
+  # (suspended_time=3600). Desligar as engines do Google evita que
+  # o bot dependa de um IP que o Google já marcou; Bing, DuckDuckGo,
+  # Brave e Qwant cobrem a busca geral.
+  - name: google
+    disabled: true
+  - name: google images
+    disabled: true
+  - name: google news
+    disabled: true
+  - name: google videos
+    disabled: true
+  - name: google cse
+    disabled: true
+  - name: google scholar
+    disabled: true
+  # Engines de dark web: não servem pro bot e só geram erro no log.
+  - name: ahmia
+    disabled: true
+  - name: torch
+    disabled: true
