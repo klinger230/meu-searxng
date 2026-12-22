@@ -29,3 +29,20 @@ search:
   formats:
     - html
     - json
+
+# Bing vem desligado por padrão no SearXNG; sem Google e com o
+# DuckDuckGo tomando 403 do IP da hospedagem (22/12/2026), é ele
+# quem precisa segurar a busca do bot. Yahoo usa o índice do Bing.
+engines:
+  - name: bing
+    disabled: false
+  - name: bing images
+    disabled: false
+  - name: bing news
+    disabled: false
+  - name: bing videos
+    disabled: false
+  - name: yahoo
+    disabled: false
+  - name: wikidata
+    timeout: 6.0
