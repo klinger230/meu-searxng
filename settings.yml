@@ -35,6 +35,10 @@ server:
   image_proxy: false
 
 search:
+  # Sem language na requisição, português do Brasil por padrão
+  # (23/12/2026): sem isso a instância caía em en e o ranking
+  # trazia resultado errado pra termo em português.
+  default_language: "pt-BR"
   formats:
     - html
     - json
@@ -42,10 +46,16 @@ search:
 # Só DuckDuckGo e Bing ligados (decisão do Klinger, 23/12/2026).
 # Bing volta também pelo bing news, que alimenta o /news.
 engines:
+  # Peso maior pro DuckDuckGo (23/12/2026): em português quem
+  # entrega topo certo é ele; o Bing geral em pt vem fraco e
+  # empurrava resultado errado pro topo (ex.: Receita Federal
+  # em "receita bolo cenoura").
   - name: duckduckgo
     disabled: false
+    weight: 2
   - name: bing
     disabled: false
+    weight: 1
   - name: bing images
     disabled: false
   - name: bing news
