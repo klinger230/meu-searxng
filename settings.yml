@@ -3,12 +3,10 @@
 use_default_settings:
   engines:
     remove:
-      # Bing fora a pedido do Klinger (23/12/2026): ruim em especificar
-      # (busca "Assis SP" trouxe ASIIS do Arizona no topo).
-      - bing
-      - bing images
-      - bing news
-      - bing videos
+      # Yahoo fora a pedido do Klinger (23/12/2026): "deixa só o
+      # duckduck e o bing". Yahoo usa índice do Bing e trouxe o
+      # resultado ASIIS/Arizona pra busca "Assis SP".
+      - yahoo
       # Google fora a pedido do Klinger (23/12/2026): links dos
       # resultados vêm quebrados (redirect sem domínio).
       - google
@@ -41,10 +39,18 @@ search:
     - html
     - json
 
-# Yahoo usa o índice do Bing (foi dele o resultado ASIIS/Arizona),
-# mas fica por ora — Klinger não mandou tirar (23/12/2026).
+# Só DuckDuckGo e Bing ligados (decisão do Klinger, 23/12/2026).
+# Bing volta também pelo bing news, que alimenta o /news.
 engines:
-  - name: yahoo
+  - name: duckduckgo
+    disabled: false
+  - name: bing
+    disabled: false
+  - name: bing images
+    disabled: false
+  - name: bing news
+    disabled: false
+  - name: bing videos
     disabled: false
   - name: wikidata
     timeout: 6.0
