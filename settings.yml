@@ -9,7 +9,12 @@ use_default_settings:
       - bing images
       - bing news
       - bing videos
-      # Google CSE/Scholar continuam fora: não servem pro bot.
+      # Google fora a pedido do Klinger (23/12/2026): links dos
+      # resultados vêm quebrados (redirect sem domínio).
+      - google
+      - google images
+      - google news
+      - google videos
       - google cse
       - google scholar
       # Dark web: não serve pro bot e só gera erro no log.
@@ -36,18 +41,9 @@ search:
     - html
     - json
 
-# Google devolvido a pedido do Klinger (23/12/2026), mesmo tendo tomado
-# CAPTCHA/suspensão de 3600s no IP do Render em 22/12/2026. Yahoo usa o
-# índice do Bing (foi dele o resultado ASIIS/Arizona), mas fica por ora.
+# Yahoo usa o índice do Bing (foi dele o resultado ASIIS/Arizona),
+# mas fica por ora — Klinger não mandou tirar (23/12/2026).
 engines:
-  - name: google
-    disabled: false
-  - name: google images
-    disabled: false
-  - name: google news
-    disabled: false
-  - name: google videos
-    disabled: false
   - name: yahoo
     disabled: false
   - name: wikidata
