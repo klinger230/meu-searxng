@@ -1,21 +1,22 @@
 # Engines removidas de verdade (não só disabled): engine disabled ainda
-# responde se o bot pedir ela pelo nome na API, e foi assim que o Google
-# voltou a tomar CAPTCHA em 22/12/2026 mesmo desligado.
+# responde se o bot pedir ela pelo nome na API.
 use_default_settings:
   engines:
     remove:
-      - google
-      - google images
-      - google news
-      - google videos
+      # Bing fora a pedido do Klinger (23/12/2026): ruim em especificar
+      # (busca "Assis SP" trouxe ASIIS do Arizona no topo).
+      - bing
+      - bing images
+      - bing news
+      - bing videos
+      # Google CSE/Scholar continuam fora: não servem pro bot.
       - google cse
       - google scholar
       # Dark web: não serve pro bot e só gera erro no log.
       - ahmia
       - torch
       # Wikipédia/Wikinews fora a pedido do Klinger (23/12/2026):
-      # linkar Wikipédia no /news não faz sentido; notícia é Bing/Yahoo
-      # e demais web search.
+      # linkar Wikipédia no /news não faz sentido.
       - wikipedia
       - wikinews
 
@@ -35,17 +36,17 @@ search:
     - html
     - json
 
-# Bing vem desligado por padrão no SearXNG; sem Google e com o
-# DuckDuckGo tomando 403 do IP da hospedagem (22/12/2026), é ele
-# quem precisa segurar a busca do bot. Yahoo usa o índice do Bing.
+# Google devolvido a pedido do Klinger (23/12/2026), mesmo tendo tomado
+# CAPTCHA/suspensão de 3600s no IP do Render em 22/12/2026. Yahoo usa o
+# índice do Bing (foi dele o resultado ASIIS/Arizona), mas fica por ora.
 engines:
-  - name: bing
+  - name: google
     disabled: false
-  - name: bing images
+  - name: google images
     disabled: false
-  - name: bing news
+  - name: google news
     disabled: false
-  - name: bing videos
+  - name: google videos
     disabled: false
   - name: yahoo
     disabled: false
