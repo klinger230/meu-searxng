@@ -13,10 +13,15 @@ use_default_settings:
       # Dark web: não serve pro bot e só gera erro no log.
       - ahmia
       - torch
+      # Wikipédia/Wikinews fora a pedido do Klinger (23/12/2026):
+      # linkar Wikipédia no /news não faz sentido; notícia é Bing/Yahoo
+      # e demais web search.
+      - wikipedia
+      - wikinews
 
 general:
   instance_name: "Bing Search"
-  # Sem contact_url, wikipedia/wikidata/openstreetmap se recusam a
+  # Sem contact_url, wikidata/openstreetmap se recusam a
   # registrar (erros do log de 22/12/2026).
   contact_url: "https://klingersa.com.br"
 
